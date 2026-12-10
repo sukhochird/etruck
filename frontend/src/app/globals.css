@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #16181d;
+  --color-steel: #2a2e36;
+  --color-safety: #f5a524;
+  --color-safety-dark: #d98a0b;
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-oswald);
+}
+
+body {
+  background: #f4f4f2;
+  color: var(--color-ink);
+}
+
+.hazard-stripe {
+  background: repeating-linear-gradient(-45deg, #f5a524 0 14px, #16181d 14px 28px);
+}
