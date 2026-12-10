@@ -70,7 +70,8 @@ const PRODUCTS: ProductDetail[] = ROWS.map(([cat, brand, name, sku, oem, models,
   image: PRODUCT_PHOTOS[sku] ?? null,
   compatible_models: models,
   description: `${name}. Тохирох: ${models}.`,
-  images: [],
+  // Demo gallery: the product photo plus its category photo.
+  images: CATEGORY_PHOTOS[cat] ? [{ id: i * 10 + 1, image: CATEGORY_PHOTOS[cat] }] : [],
   // newest first by id
   _featured: i % 3 === 0,
 })) as unknown as ProductDetail[];

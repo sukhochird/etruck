@@ -17,3 +17,10 @@ body {
 .hazard-stripe {
   background: repeating-linear-gradient(-45deg, #f5a524 0 14px, #16181d 14px 28px);
 }
+
+/* Leave room for the mobile sticky "add to cart" bar on product pages. */
+@media (max-width: 1023px) {
+  body:has(.sticky-buy) footer {
+    padding-bottom: 76px;
+  }
+}
