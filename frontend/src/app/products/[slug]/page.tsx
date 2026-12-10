@@ -32,11 +32,11 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
       </nav>
       <div className="grid gap-8 rounded-lg bg-white p-6 md:grid-cols-2">
         <div>
-          <ProductImage src={product.image} alt={product.name} className="aspect-square w-full rounded-lg" />
+          <ProductImage src={product.image} alt={product.name} className="aspect-square w-full rounded-lg" sizes="(min-width: 768px) 50vw, 100vw" priority />
           {product.images.length > 0 && (
             <div className="mt-3 grid grid-cols-4 gap-2">
               {product.images.map((img) => (
-                <ProductImage key={img.id} src={img.image} alt={product.name} className="aspect-square w-full rounded border" />
+                <ProductImage key={img.id} src={img.image} alt={product.name} className="aspect-square w-full rounded border" sizes="120px" />
               ))}
             </div>
           )}

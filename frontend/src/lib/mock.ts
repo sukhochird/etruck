@@ -2,6 +2,7 @@
  * Demo data used when NEXT_PUBLIC_API_URL is not set (e.g. the Vercel preview before
  * the Django backend is deployed). Mirrors the backend's API shapes.
  */
+import { CATEGORY_PHOTOS, PRODUCT_PHOTOS } from "./photos";
 import type { Category, Order, Paginated, PaymentInfo, Product, ProductDetail } from "./api";
 
 const CATEGORIES: [string, string][] = [
@@ -41,14 +42,14 @@ const ROWS: Row[] = [
   ["engine", "Cummins", "Cummins турбо компрессор", "EN-TRB-6CT", "3539697", "Cummins 6CT8.3", 1450000, 1600000, 3],
   ["tires", "Triangle", "Дугуй 12.00R20 Triangle", "TR-1200R20", "", "Howo, Shacman", 890000, 950000, 30],
   ["tires", "Advance", "Дугуй 315/80R22.5 Advance", "TR-31580", "", "Howo, Foton", 760000, null, 22],
-  ["battery", "Varta", "Аккумлятор 12V 200Ah", "BT-200AH", "", "Бүх төрлийн ачааны машин", 560000, null, 15],
-  ["oil-lubricants", "Shell", "Shell Rimula R4 15W-40 20л", "OL-RIM-20", "", "Дизель хөдөлгүүр", 245000, null, 50],
+  ["battery", "", "Аккумлятор 12V 200Ah", "BT-200AH", "", "Бүх төрлийн ачааны машин", 560000, null, 15],
+  ["oil-lubricants", "", "Дизель хөдөлгүүрийн тос 15W-40", "OL-RIM-20", "", "Дизель хөдөлгүүр", 245000, null, 50],
   ["oil-lubricants", "Mobil", "Mobilgrease XHP 222 тосолгоо 18кг", "OL-XHP-18", "", "Холхивч, хөдлөх эд анги", 320000, null, 14],
   ["filters", "Fleetguard", "Түлшний шүүр FS1000", "FL-FS1000", "FS1000", "Cummins, Howo", 42000, null, 80],
   ["filters", "Weichai", "Тосны шүүр 61000070005", "FL-OIL-005", "61000070005", "Weichai WD615", 18000, null, 0],
   ["filters", "Donaldson", "Агаарын шүүр K2841", "FL-AIR-2841", "P532966", "Howo, Shacman", 68000, null, 35],
   ["accessories", "", "Кабины LED гэрэл (хос)", "AC-LED-02", "", "Бүх төрөл", 65000, null, 25],
-  ["accessories", "", "Хромон суудлын бүрээс комплект", "AC-SEAT-01", "", "Howo A7, Shacman X3000", 180000, null, 11],
+  ["accessories", "", "Хромон радиаторын сараалж", "AC-CHR-01", "", "Howo A7, Shacman X3000", 180000, null, 11],
 ];
 
 const catName = Object.fromEntries(CATEGORIES.map(([n, s]) => [s, n]));
@@ -66,7 +67,7 @@ const PRODUCTS: ProductDetail[] = ROWS.map(([cat, brand, name, sku, oem, models,
   old_price: old ? String(old) : null,
   stock,
   in_stock: stock > 0,
-  image: null,
+  image: PRODUCT_PHOTOS[sku] ?? null,
   compatible_models: models,
   description: `${name}. Тохирох: ${models}.`,
   images: [],
@@ -180,7 +181,7 @@ export function mockApi(path: string, init?: RequestInit): unknown {
       name,
       slug,
       description: "",
-      image: null,
+      image: CATEGORY_PHOTOS[slug] ?? null,
       product_count: PRODUCTS.filter((p) => p.category === slug).length,
     }));
     if (parts[1]) {

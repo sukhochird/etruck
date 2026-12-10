@@ -19,7 +19,7 @@ export default function Footer() {
           <p className="mt-2">QPay, дансаар шилжүүлэх</p>
         </div>
       </div>
-      <div className="border-t border-white/10 py-4 text-center text-xs">© Etruck</div>
+      <div className="border-t border-white/10 py-4 text-center text-xs">© Etruck · Зураг: <a href="https://unsplash.com" className="underline hover:text-white">Unsplash</a></div>
     </footer>
   );
 }
