@@ -59,6 +59,10 @@ npm run dev                       # http://localhost:3000
 Production дээр `QPAY_BASE_URL=https://merchant.qpay.mn`, `BACKEND_PUBLIC_URL`-д backend-ийн нийтийн хаягийг өгнө.
 QPay тохируулаагүй, `DJANGO_DEBUG=false` үед checkout зөвхөн дансаар шилжүүлэх сонголттой харагдана.
 
+## Deploy
+
+Frontend → Vercel, backend → DigitalOcean droplet (Docker Compose + PostgreSQL + Caddy). Дэлгэрэнгүй: [deploy/README.md](deploy/README.md)
+
 ## Тест
 
 ```bash

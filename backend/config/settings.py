@@ -113,6 +113,12 @@ REST_FRAMEWORK = {
 CORS_ALLOWED_ORIGINS = env_list("CORS_ALLOWED_ORIGINS", "http://localhost:3000")
 CSRF_TRUSTED_ORIGINS = env_list("CSRF_TRUSTED_ORIGINS", "")
 
+if not DEBUG:
+    # Behind Caddy (TLS terminated at the proxy).
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+
 # --- Payments ---------------------------------------------------------------
 # QPay merchant v2. Leave QPAY_USERNAME empty to run without QPay (bank transfer only).
 QPAY_BASE_URL = os.environ.get("QPAY_BASE_URL", "https://merchant-sandbox.qpay.mn")
