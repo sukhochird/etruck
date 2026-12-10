@@ -2,6 +2,7 @@
  * Demo data used when NEXT_PUBLIC_API_URL is not set (e.g. the Vercel preview before
  * the Django backend is deployed). Mirrors the backend's API shapes.
  */
+import { CATEGORY_PHOTOS, PRODUCT_PHOTOS } from "./photos";
 import type { Category, Order, Paginated, PaymentInfo, Product, ProductDetail } from "./api";
 
 const CATEGORIES: [string, string][] = [
@@ -66,7 +67,7 @@ const PRODUCTS: ProductDetail[] = ROWS.map(([cat, brand, name, sku, oem, models,
   old_price: old ? String(old) : null,
   stock,
   in_stock: stock > 0,
-  image: null,
+  image: PRODUCT_PHOTOS[sku] ?? null,
   compatible_models: models,
   description: `${name}. Тохирох: ${models}.`,
   images: [],
@@ -180,7 +181,7 @@ export function mockApi(path: string, init?: RequestInit): unknown {
       name,
       slug,
       description: "",
-      image: null,
+      image: CATEGORY_PHOTOS[slug] ?? null,
       product_count: PRODUCTS.filter((p) => p.category === slug).length,
     }));
     if (parts[1]) {

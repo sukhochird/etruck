@@ -25,7 +25,7 @@ export default function CartPage() {
         <ul className="divide-y rounded-lg bg-white md:col-span-2">
           {items.map((i) => (
             <li key={i.slug} className="flex gap-4 p-4">
-              <ProductImage src={i.image} alt={i.name} className="h-20 w-20 shrink-0 rounded" />
+              <ProductImage src={i.image} alt={i.name} className="h-20 w-20 shrink-0 rounded" sizes="80px" />
               <div className="flex-1">
                 <Link href={`/products/${i.slug}`} className="font-medium hover:text-safety-dark">{i.name}</Link>
                 <div className="text-xs text-gray-500">Код: {i.sku}</div>
