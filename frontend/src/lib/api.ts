@@ -1,4 +1,8 @@
-export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api";
+import { MockNotFound, mockApi } from "./mock";
+
+/** Django API base URL. When unset, the site runs on built-in demo data (see mock.ts). */
+export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
+export const DEMO_MODE = !API_URL;
 
 export type Category = {
   id: number;
@@ -86,6 +90,14 @@ export class ApiError extends Error {
 }
 
 export async function api<T>(path: string, init?: RequestInit): Promise<T> {
+  if (DEMO_MODE) {
+    try {
+      return mockApi(path, init) as T;
+    } catch (e) {
+      if (e instanceof MockNotFound) throw new ApiError(404, { detail: "Not found" });
+      throw e;
+    }
+  }
   const res = await fetch(`${API_URL}${path}`, {
     ...init,
     headers: { "Content-Type": "application/json", ...(init?.headers ?? {}) },

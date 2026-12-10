@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import type { Product } from "./api";
 
 export type CartItem = {
@@ -93,8 +93,20 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
 
+const noopSubscribe = () => () => {};
+
+/** False while hydrating (matches the server render), true afterwards. */
+function useHydrated() {
+  return useSyncExternalStore(noopSubscribe, () => true, () => false);
+}
+
+const EMPTY = { items: [] as CartItem[], count: 0, total: 0, ready: false };
+
 export function useCart() {
   const ctx = useContext(CartContext);
+  const hydrated = useHydrated();
   if (!ctx) throw new Error("useCart must be used inside CartProvider");
-  return ctx;
+  // Components inside a streamed Suspense boundary can hydrate after the cart has loaded from
+  // localStorage; render the server (empty) state during hydration to avoid a mismatch.
+  return hydrated ? ctx : { ...ctx, ...EMPTY };
 }

@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Inter, Oswald } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { DEMO_MODE } from "@/lib/api";
 import { CartProvider } from "@/lib/cart";
 import "./globals.css";
 
@@ -19,6 +20,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="mn" className={`${inter.variable} ${oswald.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col font-sans">
         <CartProvider>
+          {DEMO_MODE && (
+            <div className="bg-safety px-4 py-1.5 text-center text-xs font-medium text-ink">
+              Туршилтын хувилбар: бараа, захиалга нь жишээ өгөгдөл.
+            </div>
+          )}
           <Suspense fallback={<div className="h-[118px] bg-ink" />}>
             <Header />
           </Suspense>
