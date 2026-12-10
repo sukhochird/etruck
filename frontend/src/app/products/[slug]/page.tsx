@@ -28,7 +28,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
     <div className="mx-auto max-w-7xl px-4 py-8">
       <nav className="mb-4 text-sm text-gray-500">
         <Link href="/" className="hover:underline">Нүүр</Link> /{" "}
-        <Link href={`/category/${product.category}`} className="hover:underline">{product.category_name}</Link>
+        <Link href={`/products?category=${product.category}`} className="hover:underline">{product.category_name}</Link>
       </nav>
       <div className="grid gap-8 rounded-lg bg-white p-6 md:grid-cols-2">
         <div>

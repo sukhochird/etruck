@@ -3,7 +3,7 @@
  * the Django backend is deployed). Mirrors the backend's API shapes.
  */
 import { CATEGORY_PHOTOS, PRODUCT_PHOTOS } from "./photos";
-import type { Category, Order, Paginated, PaymentInfo, Product, ProductDetail } from "./api";
+import type { Brand, Category, Order, Paginated, PaymentInfo, Product, ProductDetail } from "./api";
 
 const CATEGORIES: [string, string][] = [
   ["Хово сэлбэг", "howo"],
@@ -86,12 +86,27 @@ const PAYMENT_INFO: PaymentInfo = {
 
 const PAGE_SIZE = 24;
 
+const slugify = (s: string) => s.toLowerCase().replace(/\s+/g, "-");
+
+const BRANDS: Brand[] = [...new Set(PRODUCTS.map((p) => p.brand).filter(Boolean) as string[])]
+  .sort()
+  .map((name, i) => ({ id: i + 1, name, slug: slugify(name) }));
+
 function listProducts(params: URLSearchParams): Paginated<Product> {
   let items = PRODUCTS.slice().reverse();
   const cat = params.get("category");
   if (cat) items = items.filter((p) => p.category === cat);
   if (params.get("featured") === "true") items = items.filter((p) => (p as unknown as { _featured: boolean })._featured);
   const q = params.get("search")?.toLowerCase();
+  const brand = params.get("brand");
+  if (brand) items = items.filter((p) => p.brand && slugify(p.brand) === brand);
+  const min = Number(params.get("min_price") || 0);
+  const max = Number(params.get("max_price") || 0);
+  if (min) items = items.filter((p) => Number(p.price) >= min);
+  if (max) items = items.filter((p) => Number(p.price) <= max);
+  const inStock = params.get("in_stock");
+  if (inStock === "true") items = items.filter((p) => p.stock > 0);
+  if (inStock === "false") items = items.filter((p) => p.stock === 0);
   if (q) {
     items = items.filter((p) =>
       [p.name, p.sku, p.oem_number, p.compatible_models, p.brand ?? "", p.category_name].some((f) =>
@@ -199,6 +214,7 @@ export function mockApi(path: string, init?: RequestInit): unknown {
     }
     return listProducts(url.searchParams);
   }
+  if (parts[0] === "brands") return BRANDS;
   if (parts[0] === "payment-info") return PAYMENT_INFO;
   if (parts[0] === "orders") {
     if (!parts[1] && method === "POST") return createOrder(JSON.parse(String(init?.body ?? "{}")));

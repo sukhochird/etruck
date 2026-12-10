@@ -28,7 +28,7 @@ export default function CheckoutPage() {
     return (
       <div className="mx-auto max-w-xl px-4 py-20 text-center">
         <p>Сагс хоосон байна.</p>
-        <Link href="/search" className="mt-4 inline-block text-safety-dark underline">Бараа үзэх</Link>
+        <Link href="/products" className="mt-4 inline-block text-safety-dark underline">Бараа үзэх</Link>
       </div>
     );
   }

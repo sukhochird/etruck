@@ -2,7 +2,7 @@ import Form from "next/form";
 
 export default function SearchBox({ defaultValue = "" }: { defaultValue?: string }) {
   return (
-    <Form action="/search" className="flex">
+    <Form action="/products" className="flex">
       <input
         name="q"
         defaultValue={defaultValue}

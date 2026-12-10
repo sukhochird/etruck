@@ -1,4 +1,4 @@
-import Form from "next/form";
+import FilterForm from "./FilterForm";
 
 const OPTIONS = [
   ["-created_at", "Шинэ нь эхэндээ"],
@@ -9,7 +9,7 @@ const OPTIONS = [
 
 export default function SortSelect({ action, value, hidden = {} }: { action: string; value: string; hidden?: Record<string, string> }) {
   return (
-    <Form action={action} className="flex items-center gap-2 text-sm">
+    <FilterForm action={action} className="flex items-center gap-2 text-sm">
       {Object.entries(hidden).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
       <label className="flex items-center gap-2">
         <span className="text-gray-500">Эрэмбэ:</span>
@@ -17,7 +17,6 @@ export default function SortSelect({ action, value, hidden = {} }: { action: str
           {OPTIONS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
         </select>
       </label>
-      <button className="rounded-md bg-ink px-3 py-1.5 text-white">OK</button>
-    </Form>
+    </FilterForm>
   );
 }

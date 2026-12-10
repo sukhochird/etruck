@@ -13,7 +13,7 @@ export default function CartPage() {
     return (
       <div className="mx-auto max-w-xl px-4 py-20 text-center">
         <h1 className="font-display text-3xl font-semibold uppercase">Сагс хоосон байна</h1>
-        <Link href="/search" className="mt-6 inline-block rounded-md bg-safety px-5 py-2.5 font-semibold">Бараа үзэх</Link>
+        <Link href="/products" className="mt-6 inline-block rounded-md bg-safety px-5 py-2.5 font-semibold">Бараа үзэх</Link>
       </div>
     );
   }

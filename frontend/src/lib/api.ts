@@ -13,6 +13,8 @@ export type Category = {
   product_count: number;
 };
 
+export type Brand = { id: number; name: string; slug: string };
+
 export type Product = {
   id: number;
   name: string;

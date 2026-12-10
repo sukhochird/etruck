@@ -41,7 +41,7 @@ export default async function Home() {
             захиалаарай.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/search" className="rounded-md bg-safety px-6 py-3 font-semibold text-ink hover:bg-safety-dark">
+            <Link href="/products" className="rounded-md bg-safety px-6 py-3 font-semibold text-ink hover:bg-safety-dark">
               Бүх бараа үзэх
             </Link>
             <a href="#categories" className="rounded-md border border-white/40 px-6 py-3 backdrop-blur hover:bg-white/10">
@@ -69,7 +69,7 @@ export default async function Home() {
             return (
               <Link
                 key={c.slug}
-                href={`/category/${c.slug}`}
+                href={`/products?category=${c.slug}`}
                 className="group relative isolate flex aspect-[4/3] flex-col justify-end overflow-hidden rounded-lg bg-steel p-3 text-white shadow-sm"
               >
                 {photo && (
@@ -101,7 +101,7 @@ export default async function Home() {
         <section className="mx-auto max-w-7xl px-4">
           <div className="mb-5 flex items-end justify-between">
             <h2 className="font-display text-2xl font-semibold uppercase">Шинэ бараа</h2>
-            <Link href="/search" className="text-sm text-safety-dark hover:underline">Бүгдийг харах →</Link>
+            <Link href="/products" className="text-sm text-safety-dark hover:underline">Бүгдийг харах →</Link>
           </div>
           <ProductGrid products={latest.results.slice(0, 8)} />
         </section>

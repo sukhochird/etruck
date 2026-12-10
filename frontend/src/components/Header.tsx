@@ -22,7 +22,7 @@ export default async function Header() {
           {categories.map((c) => (
             <Link
               key={c.slug}
-              href={`/category/${c.slug}`}
+              href={`/products?category=${c.slug}`}
               className="whitespace-nowrap px-3 py-2.5 text-white/80 hover:bg-white/10 hover:text-safety"
             >
               {c.name}
