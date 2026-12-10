@@ -1,3 +1,4 @@
+import { SlidersHorizontal, X } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -73,7 +74,7 @@ export default async function ProductsPage({ searchParams }: PageProps<"/product
         <div>
           {/* Mobile filters */}
           <details className="mb-4 rounded-lg bg-white shadow-sm lg:hidden">
-            <summary className="cursor-pointer px-4 py-3 font-semibold">Шүүлтүүр {chips.length > 0 && `(${chips.length})`}</summary>
+            <summary className="flex cursor-pointer items-center gap-2 px-4 py-3 font-semibold"><SlidersHorizontal className="h-4 w-4" /> Шүүлтүүр {chips.length > 0 && `(${chips.length})`}</summary>
             <div className="border-t p-4">
               <ProductFilters filters={filters} categories={categories} brands={brands} />
             </div>
@@ -87,7 +88,7 @@ export default async function ProductsPage({ searchParams }: PageProps<"/product
                   href={productsHref(filters, c.remove)}
                   className="flex items-center gap-1.5 rounded-full bg-safety/20 px-3 py-1 text-sm hover:bg-safety/40"
                 >
-                  {c.label} <span aria-label="Арилгах">×</span>
+                  {c.label} <X className="h-3.5 w-3.5" aria-label="Арилгах" />
                 </Link>
               ))}
             </div>

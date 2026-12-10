@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
 import ProductImage from "./ProductImage";
 
@@ -28,14 +29,14 @@ export default function ProductGallery({ images, alt, badge }: { images: string[
               aria-label="Өмнөх зураг"
               className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow transition hover:bg-white md:opacity-0 md:group-hover:opacity-100"
             >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden><path d="m15 18-6-6 6-6" /></svg>
+              <ChevronLeft className="h-5 w-5" aria-hidden />
             </button>
             <button
               onClick={() => go(1)}
               aria-label="Дараагийн зураг"
               className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow transition hover:bg-white md:opacity-0 md:group-hover:opacity-100"
             >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden><path d="m9 18 6-6-6-6" /></svg>
+              <ChevronRight className="h-5 w-5" aria-hidden />
             </button>
             <span className="absolute bottom-3 right-3 rounded-full bg-ink/70 px-2.5 py-0.5 text-xs text-white">
               {index + 1} / {count}

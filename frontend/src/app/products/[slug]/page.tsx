@@ -1,3 +1,4 @@
+import { ArrowRight, CircleAlert, CircleCheck, CircleX, CreditCard, Phone, Truck, Wrench, type LucideIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -14,16 +15,16 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
 }
 
 function StockBadge({ stock }: { stock: number }) {
-  if (stock <= 0) return <span className="rounded-full bg-gray-200 px-3 py-1 text-sm font-medium text-gray-700">Дууссан</span>;
+  if (stock <= 0) return <span className="flex items-center gap-1.5 rounded-full bg-gray-200 px-3 py-1 text-sm font-medium text-gray-700"><CircleX className="h-4 w-4" /> Дууссан</span>;
   if (stock <= 5)
-    return <span className="rounded-full bg-amber-100 px-3 py-1 text-sm font-medium text-amber-800">● Цөөн үлдсэн: {stock} ширхэг</span>;
-  return <span className="rounded-full bg-green-100 px-3 py-1 text-sm font-medium text-green-800">● Бэлэн байгаа</span>;
+    return <span className="flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-sm font-medium text-amber-800"><CircleAlert className="h-4 w-4" /> Цөөн үлдсэн: {stock} ширхэг</span>;
+  return <span className="flex items-center gap-1.5 rounded-full bg-green-100 px-3 py-1 text-sm font-medium text-green-800"><CircleCheck className="h-4 w-4" /> Бэлэн байгаа</span>;
 }
 
-const PERKS = [
-  ["🚚", "Хүргэлт", "Улаанбаатар болон орон нутаг руу хүргэнэ"],
-  ["💳", "Төлбөр", "QPay эсвэл дансаар шилжүүлэх"],
-  ["🔧", "Тохирлыг шалгана", "OEM дугаар эсвэл арлын дугаараар тохирохыг шалгаж өгнө"],
+const PERKS: [LucideIcon, string, string][] = [
+  [Truck, "Хүргэлт", "Улаанбаатар болон орон нутаг руу хүргэнэ"],
+  [CreditCard, "Төлбөр", "QPay эсвэл дансаар шилжүүлэх"],
+  [Wrench, "Тохирлыг шалгана", "OEM дугаар эсвэл арлын дугаараар тохирохыг шалгаж өгнө"],
 ];
 
 export default async function ProductPage({ params }: PageProps<"/products/[slug]">) {
@@ -125,9 +126,9 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
             )}
 
             <ul className="mt-6 grid gap-3 sm:grid-cols-3">
-              {PERKS.map(([icon, title, text]) => (
+              {PERKS.map(([Icon, title, text]) => (
                 <li key={title} className="rounded-lg border border-gray-200 bg-white p-3">
-                  <div className="text-lg" aria-hidden>{icon}</div>
+                  <Icon className="h-5 w-5 text-safety-dark" aria-hidden />
                   <div className="mt-1 text-sm font-semibold">{title}</div>
                   <div className="text-xs text-gray-500">{text}</div>
                 </li>
@@ -136,7 +137,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
 
             <p className="mt-4 text-sm text-gray-600">
               Тохирох эсэхэд эргэлзэж байна уу?{" "}
-              <a href="tel:00000000" className="font-semibold text-safety-dark underline">Утсаар зөвлөгөө авах</a>
+              <a href="tel:00000000" className="inline-flex items-center gap-1 font-semibold text-safety-dark underline"><Phone className="h-4 w-4" /> Утсаар зөвлөгөө авах</a>
             </p>
           </div>
         </div>
@@ -167,7 +168,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           <section className="mt-12">
             <div className="mb-4 flex items-end justify-between">
               <h2 className="font-display text-xl font-semibold uppercase">Ижил ангиллын бараа</h2>
-              <Link href={`/products?category=${product.category}`} className="text-sm text-safety-dark hover:underline">Бүгдийг харах →</Link>
+              <Link href={`/products?category=${product.category}`} className="flex items-center gap-1 text-sm text-safety-dark hover:underline">Бүгдийг харах <ArrowRight className="h-4 w-4" /></Link>
             </div>
             <ProductGrid products={related} />
           </section>

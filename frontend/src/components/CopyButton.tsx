@@ -1,5 +1,6 @@
 "use client";
 
+import { Check, Copy } from "lucide-react";
 import { useState } from "react";
 
 export default function CopyButton({ value, label }: { value: string; label: string }) {
@@ -16,7 +17,7 @@ export default function CopyButton({ value, label }: { value: string; label: str
       title={`${label} хуулах`}
     >
       {value}
-      <span className="text-gray-400">{copied ? "✓" : "⧉"}</span>
+      {copied ? <Check className="h-3.5 w-3.5 text-green-600" /> : <Copy className="h-3.5 w-3.5 text-gray-400" />}
     </button>
   );
 }

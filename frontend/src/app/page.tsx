@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import ProductGrid from "@/components/ProductGrid";
@@ -101,7 +102,7 @@ export default async function Home() {
         <section className="mx-auto max-w-7xl px-4">
           <div className="mb-5 flex items-end justify-between">
             <h2 className="font-display text-2xl font-semibold uppercase">Шинэ бараа</h2>
-            <Link href="/products" className="text-sm text-safety-dark hover:underline">Бүгдийг харах →</Link>
+            <Link href="/products" className="flex items-center gap-1 text-sm text-safety-dark hover:underline">Бүгдийг харах <ArrowRight className="h-4 w-4" /></Link>
           </div>
           <ProductGrid products={latest.results.slice(0, 8)} />
         </section>

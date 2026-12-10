@@ -92,7 +92,7 @@ export default function CheckoutPage() {
           <ul className="space-y-1 text-sm">
             {items.map((i) => (
               <li key={i.slug} className="flex justify-between gap-2">
-                <span className="line-clamp-1">{i.name} × {i.quantity}</span>
+                <span className="line-clamp-1">{i.name} <span className="text-gray-500">x{i.quantity}</span></span>
                 <span>{formatPrice(i.price * i.quantity)}</span>
               </li>
             ))}

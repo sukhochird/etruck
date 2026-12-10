@@ -98,7 +98,7 @@ export default function OrderPage({ params }: PageProps<"/orders/[token]">) {
         <ul className="mt-2 divide-y text-sm">
           {order.items.map((i) => (
             <li key={i.sku} className="flex justify-between py-2">
-              <span>{i.product_name} × {i.quantity}</span>
+              <span>{i.product_name} <span className="text-gray-500">x{i.quantity}</span></span>
               <span>{formatPrice(i.line_total)}</span>
             </li>
           ))}

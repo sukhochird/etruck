@@ -1,5 +1,6 @@
 "use client";
 
+import { Check, ShoppingCart } from "lucide-react";
 import { useState } from "react";
 import type { Product } from "@/lib/api";
 import { useCart } from "@/lib/cart";
@@ -22,9 +23,10 @@ export default function AddToCartButton({ product, compact = false }: { product:
   const button = (
     <button
       onClick={onAdd}
-      className="rounded-md bg-safety px-4 py-2 text-sm font-semibold text-ink transition hover:bg-safety-dark"
+      className="flex items-center gap-1.5 rounded-md bg-safety px-4 py-2 text-sm font-semibold text-ink transition hover:bg-safety-dark"
     >
-      {added ? "Нэмэгдлээ ✓" : compact ? "Сагслах" : "Сагсанд нэмэх"}
+      {added ? <Check className="h-4 w-4" /> : <ShoppingCart className="h-4 w-4" />}
+      {added ? "Нэмэгдлээ" : compact ? "Сагслах" : "Сагсанд нэмэх"}
     </button>
   );
 
