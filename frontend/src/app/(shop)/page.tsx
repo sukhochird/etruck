@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
+import Image from "next/image";
+import CoverPhoto from "@/components/CoverPhoto";
 import ProductGrid from "@/components/ProductGrid";
 import { api, type Category, type Paginated, type Product } from "@/lib/api";
 import { CATEGORY_PHOTOS, HERO_PHOTO } from "@/lib/photos";
@@ -75,10 +76,8 @@ export default async function Home() {
                 className="group relative isolate flex aspect-[4/3] flex-col justify-end overflow-hidden rounded-lg bg-steel p-3 text-white shadow-sm"
               >
                 {photo && (
-                  <Image
+                  <CoverPhoto
                     src={photo}
-                    alt=""
-                    fill
                     sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
                     className="-z-10 object-cover transition duration-300 group-hover:scale-105"
                   />

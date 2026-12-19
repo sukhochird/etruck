@@ -17,7 +17,7 @@ class CategoryViewSet(viewsets.ReadOnlyModelViewSet):
     pagination_class = None
 
     def get_queryset(self):
-        return Category.objects.filter(is_active=True).annotate(
+        return Category.objects.filter(is_active=True).order_by("sort_order", "name").annotate(
             product_count=Count("products", filter=Q(products__is_active=True))
         )
 
