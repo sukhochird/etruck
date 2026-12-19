@@ -1,0 +1,17 @@
+[Unit]
+Description=Etruck Django backend (gunicorn)
+After=network.target
+
+[Service]
+User=etruck
+Group=www-data
+WorkingDirectory=/srv/etruck/backend
+RuntimeDirectory=etruck
+ExecStart=/srv/etruck/venv/bin/gunicorn config.wsgi:application \
+  --bind unix:/run/etruck/gunicorn.sock --umask 007 \
+  --workers 3 --timeout 60 --access-logfile - --error-logfile -
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

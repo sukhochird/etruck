@@ -2,7 +2,8 @@
 
 Monorepo:
 
-- `backend/` — Django 6.1 + Django REST Framework (API, Django admin, QPay, захиалга)
+- `backend/` — Django 6.1 + Django REST Framework + SQLite (API, Django admin, QPay, захиалга)
+- `deploy/ubuntu/` — Ubuntu сервер дээр суулгах скрипт (gunicorn + nginx + HTTPS), `deploy/README.md`-г харна уу
 - `frontend/` — Next.js 16 (App Router, TypeScript, Tailwind CSS)
 
 ## Ажиллуулах
@@ -14,7 +15,7 @@ cd backend
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python manage.py migrate          # 15 ангилал автоматаар үүснэ
-python manage.py seed_demo        # (сонголттой) туршилтын 12 бараа
+python manage.py seed_demo        # (сонголттой) туршилтын 24 бараа
 python manage.py createsuperuser  # admin хэрэглэгч
 python manage.py runserver 8000
 ```
@@ -63,7 +64,7 @@ QPay тохируулаагүй, `DJANGO_DEBUG=false` үед checkout зөвхө
 
 ## Deploy
 
-Frontend → Vercel, backend → DigitalOcean droplet (Docker Compose + PostgreSQL + Caddy). Дэлгэрэнгүй: [deploy/README.md](deploy/README.md)
+Frontend → Vercel, backend → Ubuntu сервер (gunicorn + nginx + SQLite, HTTPS автоматаар). Дэлгэрэнгүй: [deploy/README.md](deploy/README.md)
 
 ## Тест
 
