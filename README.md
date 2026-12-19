@@ -20,7 +20,8 @@ python manage.py createsuperuser  # admin хэрэглэгч
 python manage.py runserver 8000
 ```
 
-Admin: http://localhost:8000/admin/ — бараа, ангилал, брэнд, захиалга удирдах.
+Админ самбар: http://localhost:3000/admin (shadcn/ui) — ангилал, бараа (зураг upload), захиалга удирдах.
+Django admin: http://localhost:8000/admin/ (нөөц хувилбар).
 Тохиргоог орчны хувьсагчаар өгнө: `backend/.env.example`-г харна уу.
 
 ### Frontend

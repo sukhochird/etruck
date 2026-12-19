@@ -9,6 +9,7 @@ admin.site.index_title = "Сэлбэгийн дэлгүүр"
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("api/admin/", include("dashboard.urls")),
     path("api/", include("catalog.urls")),
     path("api/", include("orders.urls")),
 ]

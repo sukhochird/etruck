@@ -1,6 +1,6 @@
 import { SlidersHorizontal, X } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
+import CoverPhoto from "@/components/CoverPhoto";
 import Link from "next/link";
 import Pagination from "@/components/Pagination";
 import ProductFilters from "@/components/ProductFilters";
@@ -51,7 +51,7 @@ export default async function ProductsPage({ searchParams }: PageProps<"/product
   return (
     <div>
       <div className="relative isolate overflow-hidden bg-steel text-white">
-        {photo && <Image src={photo} alt="" fill priority sizes="100vw" className="-z-10 object-cover" />}
+        {photo && <CoverPhoto src={photo} priority sizes="100vw" className="-z-10 object-cover" />}
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/95 via-ink/80 to-ink/40" />
         <div className="mx-auto max-w-7xl px-4 py-10">
           <nav className="mb-2 text-sm text-white/60">

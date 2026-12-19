@@ -37,7 +37,9 @@ sudo -u etruck bash -c 'cd /srv/etruck/backend && ../venv/bin/python manage.py s
 `install.sh` хийдэг зүйлс: python venv, `etruck` хэрэглэгч, `/srv/etruck/backend/.env` (нууц түлхүүр автоматаар),
 migrate + collectstatic, gunicorn systemd service, nginx, UFW firewall, өдөр бүрийн нөөцлөлт, HTTPS сертификат.
 
-Admin: `https://api.<домэйн>/admin/`
+Админ самбар: `https://<frontend-домэйн>/admin` (createsuperuser-ээр үүсгэсэн нэр, нууц үгээр нэвтэрнэ).
+Ангилал, бараа (зураг upload), захиалгыг эндээс удирдана. Хуучин Django admin `https://api.<домэйн>/admin/` бас ажиллана.
+Админ самбар нь API-г хөтчөөс шууд дууддаг тул frontend домэйн `.env`-ийн `CORS_ALLOWED_ORIGINS`-д заавал байх ёстой.
 
 ### Байршил
 
