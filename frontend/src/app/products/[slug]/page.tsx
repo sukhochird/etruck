@@ -7,6 +7,7 @@ import ProductGallery from "@/components/ProductGallery";
 import ProductGrid from "@/components/ProductGrid";
 import PurchasePanel from "@/components/PurchasePanel";
 import { api, apiOrNull, formatPrice, type Paginated, type Product, type ProductDetail } from "@/lib/api";
+import { SITE } from "@/lib/site";
 
 export async function generateMetadata({ params }: PageProps<"/products/[slug]">): Promise<Metadata> {
   const { slug } = await params;
@@ -137,7 +138,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
 
             <p className="mt-4 text-sm text-gray-600">
               Тохирох эсэхэд эргэлзэж байна уу?{" "}
-              <a href="tel:00000000" className="inline-flex items-center gap-1 font-semibold text-safety-dark underline"><Phone className="h-4 w-4" /> Утсаар зөвлөгөө авах</a>
+              <a href={SITE.phoneHref} className="inline-flex items-center gap-1 font-semibold text-safety-dark underline"><Phone className="h-4 w-4" /> {SITE.phoneDisplay} утсаар зөвлөгөө авах</a>
             </p>
           </div>
         </div>

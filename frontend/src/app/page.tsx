@@ -4,6 +4,7 @@ import Link from "next/link";
 import ProductGrid from "@/components/ProductGrid";
 import { api, type Category, type Paginated, type Product } from "@/lib/api";
 import { CATEGORY_PHOTOS, HERO_PHOTO } from "@/lib/photos";
+import { SITE } from "@/lib/site";
 
 const PERKS = [
   ["OEM дугаараар хайлт", "Каталогийн дугаар, загвараар яг тохирох сэлбэгээ олно"],
@@ -32,7 +33,7 @@ export default async function Home() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/85 to-ink/30" />
         <div className="mx-auto max-w-7xl px-4 py-20 md:py-28">
           <p className="mb-3 inline-block rounded bg-safety px-2 py-1 text-xs font-bold uppercase tracking-wider text-ink">
-            Хүнд техникийн сэлбэг
+            {SITE.tagline}
           </p>
           <h1 className="max-w-2xl font-display text-4xl font-bold uppercase leading-tight md:text-6xl">
             Ачааны машин, хүнд техникийн <span className="text-safety">сэлбэг</span> нэг дор
