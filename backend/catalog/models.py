@@ -3,7 +3,7 @@ from django.db import models
 
 class Category(models.Model):
     name = models.CharField("Нэр", max_length=120)
-    slug = models.SlugField(unique=True)
+    slug = models.SlugField("URL нэр (латин)", unique=True)
     description = models.TextField("Тайлбар", blank=True)
     image = models.ImageField("Зураг", upload_to="categories/", blank=True)
     sort_order = models.PositiveIntegerField("Эрэмбэ", default=0)
@@ -20,7 +20,7 @@ class Category(models.Model):
 
 class Brand(models.Model):
     name = models.CharField("Нэр", max_length=120, unique=True)
-    slug = models.SlugField(unique=True)
+    slug = models.SlugField("URL нэр (латин)", unique=True)
 
     class Meta:
         ordering = ["name"]
@@ -40,12 +40,12 @@ class Product(models.Model):
         related_name="products", verbose_name="Брэнд",
     )
     name = models.CharField("Нэр", max_length=255)
-    slug = models.SlugField(max_length=255, unique=True)
+    slug = models.SlugField("URL нэр (латин)", max_length=255, unique=True)
     sku = models.CharField("Барааны код", max_length=64, unique=True)
     oem_number = models.CharField("OEM / каталогийн дугаар", max_length=128, blank=True, db_index=True)
     compatible_models = models.CharField(
         "Тохирох машин/загвар", max_length=500, blank=True,
-        help_text="Жишээ: Howo A7, Sinotruk 371",
+        help_text="Жишээ: Хово A7, Sinotruk 371",
     )
     description = models.TextField("Тайлбар", blank=True)
     price = models.DecimalField("Үнэ (₮)", max_digits=12, decimal_places=0)
@@ -57,8 +57,8 @@ class Product(models.Model):
     image = models.ImageField("Үндсэн зураг", upload_to="products/", blank=True)
     is_active = models.BooleanField("Идэвхтэй", default=True)
     is_featured = models.BooleanField("Онцлох", default=False)
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
+    created_at = models.DateTimeField("Нэмсэн огноо", auto_now_add=True)
+    updated_at = models.DateTimeField("Зассан огноо", auto_now=True)
 
     class Meta:
         ordering = ["-created_at"]
@@ -74,9 +74,9 @@ class Product(models.Model):
 
 
 class ProductImage(models.Model):
-    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="images")
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="images", verbose_name="Бараа")
     image = models.ImageField("Зураг", upload_to="products/")
-    sort_order = models.PositiveIntegerField(default=0)
+    sort_order = models.PositiveIntegerField("Эрэмбэ", default=0)
 
     class Meta:
         ordering = ["sort_order", "id"]

@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { formatPrice, type Product } from "@/lib/api";
 import { useCart } from "@/lib/cart";
+import { SITE } from "@/lib/site";
 
 function Stepper({ value, max, onChange }: { value: number; max: number; onChange: (v: number) => void }) {
   const set = (v: number) => onChange(Math.max(1, Math.min(max, v || 1)));
@@ -38,7 +39,7 @@ export default function PurchasePanel({ product }: { product: Product }) {
       <div className="rounded-lg border border-gray-200 bg-gray-50 p-4">
         <p className="font-semibold">Одоогоор дууссан байна</p>
         <p className="mt-1 text-sm text-gray-600">Ирэх хугацааг утсаар лавлана уу.</p>
-        <a href="tel:00000000" className="mt-3 inline-flex items-center gap-2 rounded-md bg-ink px-4 py-2.5 text-sm font-semibold text-white"><Phone className="h-4 w-4" /> Утсаар асуух</a>
+        <a href={SITE.phoneHref} className="mt-3 inline-flex items-center gap-2 rounded-md bg-ink px-4 py-2.5 text-sm font-semibold text-white"><Phone className="h-4 w-4" /> Утсаар асуух: {SITE.phoneDisplay}</a>
       </div>
     );
   }

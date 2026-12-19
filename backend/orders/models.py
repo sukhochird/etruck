@@ -22,7 +22,7 @@ class Order(models.Model):
         REFUNDED = "refunded", "Буцаагдсан"
 
     number = models.CharField("Захиалгын дугаар", max_length=20, unique=True, editable=False)
-    token = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
+    token = models.UUIDField("Токен", default=uuid.uuid4, unique=True, editable=False)
 
     customer_name = models.CharField("Нэр", max_length=150)
     phone = models.CharField("Утас", max_length=20)
@@ -42,13 +42,13 @@ class Order(models.Model):
     delivery_fee = models.DecimalField("Хүргэлт", max_digits=12, decimal_places=0, default=0)
     total = models.DecimalField("Нийт дүн", max_digits=12, decimal_places=0, default=0)
 
-    qpay_invoice_id = models.CharField(max_length=100, blank=True)
-    qpay_qr_text = models.TextField(blank=True)
-    qpay_qr_image = models.TextField(blank=True)
-    qpay_urls = models.JSONField(default=list, blank=True)
+    qpay_invoice_id = models.CharField("QPay нэхэмжлэхийн дугаар", max_length=100, blank=True)
+    qpay_qr_text = models.TextField("QPay QR текст", blank=True)
+    qpay_qr_image = models.TextField("QPay QR зураг", blank=True)
+    qpay_urls = models.JSONField("QPay банкны холбоосууд", default=list, blank=True)
 
     created_at = models.DateTimeField("Огноо", auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
+    updated_at = models.DateTimeField("Зассан огноо", auto_now=True)
 
     class Meta:
         ordering = ["-created_at"]
@@ -80,9 +80,10 @@ class Order(models.Model):
 
 
 class OrderItem(models.Model):
-    order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name="items")
+    order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name="items", verbose_name="Захиалга")
     product = models.ForeignKey(
-        "catalog.Product", on_delete=models.SET_NULL, null=True, related_name="order_items"
+        "catalog.Product", on_delete=models.SET_NULL, null=True, related_name="order_items",
+        verbose_name="Бараа (каталог)",
     )
     product_name = models.CharField("Бараа", max_length=255)
     sku = models.CharField("Код", max_length=64)
